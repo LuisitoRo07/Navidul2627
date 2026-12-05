@@ -3,1347 +3,469 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comida o Cena Navideña 🎄 — Encuesta del Grupo</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    // Configuración de paleta navideña elegante y tipografía Inter
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            pine: {
-              50: '#f1f8f4',
-              100: '#dceee4',
-              200: '#bce0cd',
-              600: '#166534',
-              700: '#14532d',
-              800: '#0f3f22',
-              900: '#0a2d18',
-            },
-            berry: {
-              50: '#fef2f2',
-              100: '#fee2e2',
-              600: '#b91c1c',
-              700: '#991b1b',
-              800: '#7f1d1d',
-            },
-            gold: {
-              50: '#fffbeb',
-              100: '#fef3c7',
-              200: '#fde68a',
-              400: '#fbbf24',
-              500: '#d97706',
-              600: '#b45309',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <title>🎄 Comida / Cena Navideña 2026-2027</title>
   <style>
-    /* Transiciones táctiles y ajustes sutiles de interfaz */
-    .meal-btn {
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --rojo: #b91c1c;
+      --rojo-oscuro: #7f1d1d;
+      --verde: #15803d;
+      --dorado: #d97706;
+      --fondo: #fdf8f6;
+      --tarjeta: #ffffff;
+      --texto: #1f2937;
+      --gris: #6b7280;
+      --borde: #e5e7eb;
     }
-    .meal-btn:active {
-      transform: scale(0.97);
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); padding-bottom: 3rem; }
+
+    header {
+      background: linear-gradient(135deg, var(--rojo-oscuro), var(--rojo));
+      color: white;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    header h1 { margin: 0 0 0.3rem; font-size: 1.5rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1rem auto;
+      max-width: 650px;
+      padding: 0 1rem;
     }
     .tab-btn {
-      -webkit-tap-highlight-color: transparent;
+      flex: 1;
+      padding: 0.75rem;
+      border: 2px solid var(--rojo);
+      background: white;
+      color: var(--rojo);
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
     }
+    .tab-btn.active {
+      background: var(--rojo);
+      color: white;
+    }
+
+    .container { max-width: 650px; margin: 0 auto; padding: 0 1rem; }
+    .card {
+      background: var(--tarjeta);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 1rem;
+      border: 1px solid var(--borde);
+    }
+
+    label.nombre-label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid var(--borde);
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    input[type="text"]:focus { outline: none; border-color: var(--rojo); }
+
+    .quick-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn-small {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      padding: 0.4rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .day-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--borde);
+      gap: 0.5rem;
+    }
+    .day-row:last-child { border-bottom: none; }
+    .day-name { font-weight: 600; font-size: 0.95rem; }
+    .day-sub { font-size: 0.8rem; color: var(--gris); }
+
+    .options { display: flex; gap: 0.5rem; }
+    .opt-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.75rem;
+      border: 2px solid var(--borde);
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .opt-pill input { display: none; }
+    .opt-pill.checked-comida {
+      background: #fef3c7;
+      border-color: var(--dorado);
+      color: #92400e;
+    }
+    .opt-pill.checked-cena {
+      background: #e0e7ff;
+      border-color: #4338ca;
+      color: #312e81;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--verde);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Resultados */
+    .winner-box {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px solid var(--dorado);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .winner-box h2 { margin: 0 0 0.4rem; color: #92400e; font-size: 1.25rem; }
+    .winner-item { font-size: 1.15rem; font-weight: 800; color: #78350f; margin: 0.25rem 0; }
+    .winner-names { font-size: 0.9rem; color: #92400e; margin-top: 0.4rem; }
+
+    .rank-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--borde);
+    }
+    .rank-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.35rem; }
+    .bar-bg { background: #f3f4f6; height: 10px; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--rojo); border-radius: 999px; }
+    .voters-list { font-size: 0.85rem; color: var(--gris); margin-top: 0.35rem; }
+
+    .btn-whatsapp {
+      width: 100%;
+      padding: 0.9rem;
+      background: #25D366;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 0.75rem;
+    }
+
+    .status-banner {
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 0.4rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+    .status-ok { background: #dcfce7; color: #166534; }
+    .status-warn { background: #fef9c3; color: #854d0e; }
+    .hidden { display: none; }
   </style>
 </head>
-<body class="min-h-screen bg-gradient-to-b from-pine-50 via-stone-50 to-amber-50/40 text-stone-800 antialiased selection:bg-pine-100 selection:text-pine-900">
+<body>
 
-  <!-- Contenedor principal adaptado a móvil y escritorio -->
-  <div class="max-w-4xl mx-auto px-4 py-5 sm:px-6 sm:py-8">
+<header>
+  <h1>🎄 Comida / Cena Navideña</h1>
+  <p>22 Dic 2026 – 10 Ene 2027 (sin festivos señalados)</p>
+</header>
 
-    <!-- Cabecera festiva -->
-    <header class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-5 sm:p-7 mb-5 relative overflow-hidden">
-      <div class="h-1.5 w-full bg-gradient-to-r from-pine-700 via-gold-500 to-berry-700 absolute top-0 left-0"></div>
+<div class="tabs">
+  <button class="tab-btn active" id="tab-votar" onclick="switchTab('votar')">✍️ Votar</button>
+  <button class="tab-btn" id="tab-resultados" onclick="switchTab('resultados')">🏆 Resultados (<span id="count-votos">0</span>)</button>
+</div>
 
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-100 text-gold-600 text-xs font-bold uppercase tracking-wider mb-2">
-            <span>🎄</span>
-            <span>Navidad 2026 – Reyes 2027</span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
-            Comida o Cena Navideña
-          </h1>
-          <p class="text-sm sm:text-base text-stone-600 mt-1">
-            Marca todos los días que te vengan bien (puedes elegir <strong>Comida</strong>, <strong>Cena</strong> o <strong>ambas</strong> en el mismo día).
-          </p>
-        </div>
+<div class="container">
+  <div id="sync-status" class="status-banner status-ok">Conectando...</div>
 
-        <!-- Indicador de estado de sincronización -->
-        <div id="syncBadge" class="self-start sm:self-center inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-stone-100 border border-stone-200 text-xs font-semibold text-stone-600 shrink-0">
-          <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-          <span id="syncLabel">Iniciando...</span>
-        </div>
-      </div>
-
-      <!-- Navegación principal por pestañas: Votar / Resultados -->
-      <nav aria-label="Vistas de la encuesta" class="mt-5 grid grid-cols-2 gap-2 bg-stone-100 p-1.5 rounded-2xl border border-stone-200/80">
-        <button
-          type="button"
-          id="tabVoteBtn"
-          aria-selected="true"
-          class="tab-btn py-2.5 px-4 rounded-xl text-sm sm:text-base font-bold transition cursor-pointer bg-white text-pine-800 shadow-xs flex items-center justify-center gap-2"
-        >
-          <span>📝</span>
-          <span>Votar</span>
-        </button>
-        <button
-          type="button"
-          id="tabResultsBtn"
-          aria-selected="false"
-          class="tab-btn py-2.5 px-4 rounded-xl text-sm sm:text-base font-bold transition cursor-pointer text-stone-600 hover:text-stone-900 flex items-center justify-center gap-2"
-        >
-          <span>🏆</span>
-          <span>Resultados</span>
-          <span id="participantsCountPill" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-pine-100 text-pine-800">
-            0
-          </span>
-        </button>
-      </nav>
-    </header>
-
-    <!-- Banner de notificación global (reemplaza alert/confirm) -->
-    <div id="toastBanner" role="status" aria-live="polite" class="hidden mb-5 rounded-2xl p-4 border text-sm font-medium flex items-center justify-between gap-3 transition">
-      <div class="flex items-center gap-2.5">
-        <span id="toastIcon" class="text-lg">✅</span>
-        <span id="toastMessage">Mensaje</span>
-      </div>
-      <button type="button" id="closeToastBtn" aria-label="Cerrar aviso" class="text-xs font-bold opacity-70 hover:opacity-100 px-2 py-1 rounded-lg cursor-pointer">
-        ✕
-      </button>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- VISTA 1: FORMULARIO DE VOTACIÓN                                       -->
-    <!-- ===================================================================== -->
-    <main id="voteView" class="space-y-5">
-
-      <!-- Paso 1: Nombre obligatorio -->
-      <section class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="flex-1">
-            <label for="voterNameInput" class="block text-sm font-bold text-stone-900 mb-1.5">
-              1. Tu nombre <span class="text-berry-600">*</span>
-            </label>
-            <input
-              type="text"
-              id="voterNameInput"
-              maxlength="40"
-              autocomplete="name"
-              placeholder="Escribe tu nombre (ej. Marta, Javier...)"
-              class="w-full rounded-2xl border border-stone-300 bg-stone-50/70 px-4 py-3 text-base text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine-600 focus:border-pine-600 transition"
-            />
-            <p id="existingVoterHint" class="hidden text-xs text-pine-700 font-semibold mt-1.5">
-              ✨ Ya habías votado con este nombre: hemos cargado tus opciones para que puedas actualizarlas.
-            </p>
-          </div>
-
-          <!-- Botones rápidos de selección -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              id="selectAllComidasBtn"
-              class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 hover:bg-amber-200 transition cursor-pointer"
-            >
-              ☀️ Todas las comidas
-            </button>
-            <button
-              type="button"
-              id="selectAllCenasBtn"
-              class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-100 text-indigo-800 hover:bg-indigo-200 transition cursor-pointer"
-            >
-              🌙 Todas las cenas
-            </button>
-            <button
-              type="button"
-              id="selectEverythingBtn"
-              class="px-3 py-2 rounded-xl text-xs font-bold bg-pine-100 text-pine-800 hover:bg-pine-200 transition cursor-pointer"
-            >
-              Marcar todo
-            </button>
-            <button
-              type="button"
-              id="clearSelectionBtn"
-              class="px-3 py-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200 transition cursor-pointer"
-            >
-              Limpiar
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Paso 2: Selección de días y turnos (Comida / Cena) -->
-      <section class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-stone-900">
-              2. Elige los días y si prefieres Comida o Cena
-            </h2>
-            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
-              Del 22 dic 2026 al 10 ene 2027 (excluidos 24, 25, 31 dic y 1, 5, 6 ene).
-            </p>
-          </div>
-          <span id="mySelectionCounter" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-extrabold bg-pine-100 text-pine-800">
-            0 opciones marcadas
-          </span>
-        </div>
-
-        <!-- Bloque Diciembre 2026 -->
-        <div class="mb-6">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-lg bg-pine-100 text-pine-800 text-xs font-extrabold uppercase tracking-wider">
-              Diciembre 2026
-            </span>
-            <span class="text-xs text-stone-400">24, 25 y 31 excluidos</span>
-          </div>
-          <div id="decemberList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Generado dinámicamente por JS -->
-          </div>
-        </div>
-
-        <!-- Bloque Enero 2027 -->
-        <div>
-          <div class="flex items-center gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-lg bg-berry-100 text-berry-700 text-xs font-extrabold uppercase tracking-wider">
-              Enero 2027
-            </span>
-            <span class="text-xs text-stone-400">1, 5 y 6 de enero excluidos • Hasta el domingo 10</span>
-          </div>
-          <div id="januaryList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Generado dinámicamente por JS -->
-          </div>
-        </div>
-
-        <!-- Botón principal de guardar voto -->
-        <div class="mt-6 pt-5 border-t border-stone-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <p class="text-xs text-stone-500">
-            Puedes volver a entrar más tarde con tu mismo nombre para cambiar tus días.
-          </p>
-          <button
-            type="button"
-            id="submitVoteBtn"
-            class="py-3.5 px-6 rounded-2xl bg-pine-700 hover:bg-pine-800 active:scale-[0.99] text-white font-bold text-base shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>🎄</span>
-            <span>Guardar mi voto y ver resultados</span>
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <!-- ===================================================================== -->
-    <!-- VISTA 2: RESULTADOS Y RANKING                                         -->
-    <!-- ===================================================================== -->
-    <section id="resultsView" class="hidden space-y-5">
-
-      <!-- Tarjeta destacada: Opción Ganadora -->
-      <div id="winnerCard" class="bg-gradient-to-br from-pine-800 via-pine-700 to-emerald-800 text-white rounded-3xl shadow-md p-6 sm:p-7 relative overflow-hidden">
-        <div class="relative z-10">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-extrabold uppercase tracking-wider mb-3">
-            <span>🏆</span>
-            <span id="winnerBadgeLabel">Opción más votada</span>
-          </div>
-
-          <h2 id="winnerTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Aún no hay votos registrados
-          </h2>
-          <p id="winnerSubtitle" class="text-pine-100 text-sm sm:text-base mt-1.5">
-            Sé la primera persona en votar en la pestaña "Votar" para ver qué día gana.
-          </p>
-
-          <!-- Nombres de quienes votaron la opción ganadora -->
-          <div id="winnerVotersBox" class="hidden mt-4 pt-4 border-t border-white/15">
-            <span class="text-xs font-semibold uppercase tracking-wider text-pine-200 block mb-1.5">
-              Pueden asistir:
-            </span>
-            <div id="winnerVotersList" class="flex flex-wrap gap-1.5"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Barra de acciones para compartir resultados / enlace por WhatsApp -->
-      <div class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 class="text-base font-bold text-stone-900">
-              Compartir encuesta o resultados por WhatsApp
-            </h3>
-            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
-              Envía el resumen actual al grupo o copia el enlace con los votos incluidos.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2.5">
-            <a
-              id="shareWhatsappResultsLink"
-              href="https://wa.me/?text="
-              target="_blank"
-              rel="noopener noreferrer"
-              class="py-2.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition flex items-center gap-2"
-            >
-              <span>💬</span>
-              <span>Enviar por WhatsApp</span>
-            </a>
-            <button
-              type="button"
-              id="copyShareLinkBtn"
-              class="py-2.5 px-4 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-sm font-bold transition flex items-center gap-2 cursor-pointer"
-            >
-              <span>🔗</span>
-              <span>Copiar enlace con votos</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Participantes registrados -->
-      <div class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-5 sm:p-6">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <h3 class="text-base font-bold text-stone-900">
-            Participantes que han votado (<span id="totalVotersText">0</span>)
-          </h3>
-          <button
-            type="button"
-            id="toggleManageVotesBtn"
-            class="text-xs font-semibold text-stone-500 hover:text-berry-700 underline cursor-pointer"
-          >
-            Gestionar votos
-          </button>
-        </div>
-        <div id="votersChipsContainer" class="flex flex-wrap gap-2">
-          <span class="text-sm text-stone-400">Nadie ha votado todavía.</span>
-        </div>
-      </div>
-
-      <!-- Ranking completo ordenado por votos -->
-      <div class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-5 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h3 class="text-lg font-bold text-stone-900">
-              Ranking de días y turnos
-            </h3>
-            <p class="text-xs sm:text-sm text-stone-500">
-              Ordenado de mayor a menor número de votos recibidos.
-            </p>
-          </div>
-          <!-- Filtro rápido de ranking -->
-          <div class="inline-flex bg-stone-100 p-1 rounded-xl border border-stone-200/80 self-start">
-            <button type="button" data-filter="all" class="rank-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-stone-900 shadow-2xs cursor-pointer">
-              Todos
-            </button>
-            <button type="button" data-filter="Comida" class="rank-filter-btn px-3 py-1 rounded-lg text-xs font-bold text-stone-600 cursor-pointer">
-              ☀️ Comidas
-            </button>
-            <button type="button" data-filter="Cena" class="rank-filter-btn px-3 py-1 rounded-lg text-xs font-bold text-stone-600 cursor-pointer">
-              🌙 Cenas
-            </button>
-          </div>
-        </div>
-
-        <div id="rankingList" class="space-y-3">
-          <!-- Generado dinámicamente por JS -->
-        </div>
-      </div>
-
-      <!-- Matriz / Calendario resumen de todos los días -->
-      <div class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-5 sm:p-6">
-        <h3 class="text-lg font-bold text-stone-900 mb-1">
-          Resumen por día (Comida vs. Cena)
-        </h3>
-        <p class="text-xs sm:text-sm text-stone-500 mb-4">
-          Vista rápida de los 16 días disponibles para comparar comida y cena lado a lado.
-        </p>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-stone-200 text-xs font-extrabold uppercase tracking-wider text-stone-500">
-                <th class="py-2.5 px-3">Día</th>
-                <th class="py-2.5 px-3 text-center">☀️ Comida</th>
-                <th class="py-2.5 px-3 text-center">🌙 Cena</th>
-              </tr>
-            </thead>
-            <tbody id="summaryMatrixBody" class="divide-y divide-stone-100 text-sm">
-              <!-- Generado dinámicamente por JS -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Nota técnica discreta para sincronización en la nube en GitHub Pages -->
-      <details class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-5 text-xs text-stone-600">
-        <summary class="font-bold text-stone-800 cursor-pointer select-none">
-          ⚙️ Configuración opcional de sincronización automática en tiempo real (Firebase)
-        </summary>
-        <p class="mt-2 leading-relaxed">
-          Esta página ya funciona directamente en <strong>GitHub Pages</strong> guardando los votos en el navegador y permitiendo compartir el enlace actualizado por WhatsApp. Si además quieres que todos los votos del grupo se sincronicen automáticamente en vivo sin reenviar enlaces, pega tu objeto <code>firebaseConfig</code> en la constante <code>CUSTOM_FIREBASE_CONFIG</code> dentro del código de <code>index.html</code>.
-        </p>
-      </details>
-
-    </section>
-  </div>
-
-  <!-- Modal de confirmación personalizado (sin usar window.confirm ni alert) -->
-  <div id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-xl border border-stone-200 max-w-sm w-full p-6">
-      <h3 id="confirmModalTitle" class="text-lg font-bold text-stone-900">
-        Eliminar voto
-      </h3>
-      <p id="confirmModalText" class="text-sm text-stone-600 mt-2">
-        ¿Seguro que quieres eliminar este voto?
-      </p>
-      <div class="mt-5 flex items-center justify-end gap-2.5">
-        <button type="button" id="cancelModalBtn" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-bold cursor-pointer">
-          Cancelar
-        </button>
-        <button type="button" id="confirmModalBtn" class="px-4 py-2.5 rounded-xl bg-berry-700 hover:bg-berry-800 text-white text-sm font-bold cursor-pointer">
-          Sí, eliminar
-        </button>
+  <!-- VISTA VOTAR -->
+  <div id="view-votar">
+    <div class="card">
+      <label class="nombre-label" for="voter-name">Tu nombre:</label>
+      <input type="text" id="voter-name" placeholder="Ej. Carlos (si repites nombre actualizas tu voto)" />
+      <div class="quick-actions">
+        <button type="button" class="btn-small" onclick="toggleAll('comida')">Marcar todas Comidas</button>
+        <button type="button" class="btn-small" onclick="toggleAll('cena')">Marcar todas Cenas</button>
+        <button type="button" class="btn-small" onclick="clearSelection()">Limpiar</button>
       </div>
     </div>
+
+    <div class="card" id="days-container"></div>
+
+    <button class="btn-submit" id="btn-save" onclick="submitVote()">Guardar mi voto ✅</button>
   </div>
 
-  <script type="module">
-    /**
-     * =========================================================================
-     * ENCUESTA COMIDA O CENA NAVIDEÑA (DICIEMBRE 2026 - ENERO 2027)
-     * Archivo único preparado para GitHub Pages.
-     *
-     * MODO DUAL DE PERSISTENCIA:
-     * 1. Si hay configuración de Firebase (entorno integrado o CUSTOM_FIREBASE_CONFIG),
-     *    sincroniza en tiempo real con Firestore.
-     * 2. Si se sube tal cual a GitHub Pages sin Firebase, funciona sin errores
-     *    combinando almacenamiento local + codificación compacta en la URL (?v=...)
-     *    para poder compartir los votos acumulados por WhatsApp.
-     * =========================================================================
-     */
+  <!-- VISTA RESULTADOS -->
+  <div id="view-resultados" class="hidden">
+    <div class="winner-box" id="winner-box">
+      <h2>🏆 Opción más votada</h2>
+      <div id="winner-content">Aún no hay votos registrados.</div>
+    </div>
 
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <div class="card">
+      <h3 style="margin-top:0">📊 Ranking completo</h3>
+      <div id="ranking-container"></div>
+    </div>
 
-    // =========================================================================
-    // CONFIGURACIÓN OPCIONAL DE FIREBASE PARA GITHUB PAGES:
-    // Si quieres sincronización automática en vivo entre todos los dispositivos
-    // en GitHub Pages, sustituye `null` por tu objeto de configuración de Firebase:
-    // const CUSTOM_FIREBASE_CONFIG = { apiKey: "...", authDomain: "...", projectId: "...", ... };
-    // =========================================================================
-    const CUSTOM_FIREBASE_CONFIG = null;
+    <div class="card">
+      <h3 style="margin-top:0">👥 Participantes (<span id="total-people">0</span>)</h3>
+      <div id="people-container" style="font-size:0.92rem; line-height:1.5;"></div>
+      <button class="btn-whatsapp" onclick="shareWhatsApp()">📲 Compartir resultados por WhatsApp</button>
+    </div>
+  </div>
+</div>
 
-    // Lista exacta de los 16 días válidos (22 dic 2026 -> 10 ene 2027,
-    // excluyendo 24 dic, 25 dic, 31 dic, 1 ene, 5 ene y 6 ene).
-    const VALID_DAYS = [
-      { id: '2026-12-22', month: 'dec', label: 'Martes 22 de diciembre', shortLabel: 'Mar 22 dic', isWeekend: false, tag: '' },
-      { id: '2026-12-23', month: 'dec', label: 'Miércoles 23 de diciembre', shortLabel: 'Mié 23 dic', isWeekend: false, tag: '' },
-      { id: '2026-12-26', month: 'dec', label: 'Sábado 26 de diciembre', shortLabel: 'Sáb 26 dic', isWeekend: true, tag: 'Fin de semana' },
-      { id: '2026-12-27', month: 'dec', label: 'Domingo 27 de diciembre', shortLabel: 'Dom 27 dic', isWeekend: true, tag: 'Fin de semana' },
-      { id: '2026-12-28', month: 'dec', label: 'Lunes 28 de diciembre', shortLabel: 'Lun 28 dic', isWeekend: false, tag: '' },
-      { id: '2026-12-29', month: 'dec', label: 'Martes 29 de diciembre', shortLabel: 'Mar 29 dic', isWeekend: false, tag: '' },
-      { id: '2026-12-30', month: 'dec', label: 'Miércoles 30 de diciembre', shortLabel: 'Mié 30 dic', isWeekend: false, tag: '' },
-      { id: '2027-01-02', month: 'jan', label: 'Sábado 2 de enero', shortLabel: 'Sáb 2 ene', isWeekend: true, tag: 'Fin de semana' },
-      { id: '2027-01-03', month: 'jan', label: 'Domingo 3 de enero', shortLabel: 'Dom 3 ene', isWeekend: true, tag: 'Fin de semana' },
-      { id: '2027-01-04', month: 'jan', label: 'Lunes 4 de enero', shortLabel: 'Lun 4 ene', isWeekend: false, tag: '' },
-      { id: '2027-01-07', month: 'jan', label: 'Jueves 7 de enero', shortLabel: 'Jue 7 ene', isWeekend: false, tag: '' },
-      { id: '2027-01-08', month: 'jan', label: 'Viernes 8 de enero', shortLabel: 'Vie 8 ene', isWeekend: false, tag: 'Viernes' },
-      { id: '2027-01-09', month: 'jan', label: 'Sábado 9 de enero', shortLabel: 'Sáb 9 ene', isWeekend: true, tag: 'Fin de semana' },
-      { id: '2027-01-10', month: 'jan', label: 'Domingo 10 de enero', shortLabel: 'Dom 10 ene', isWeekend: true, tag: 'Fin de semana' }
-    ];
+<script>
+  // =========================================================================
+  // PEGA AQUÍ LA URL DE TU FIREBASE REALTIME DATABASE (sin barra final)
+  // Ejemplo: "https://cena-navidad-12345-default-rtdb.europe-west1.firebasedatabase.app"
+  // =========================================================================
+  const FIREBASE_URL = ""; 
 
-    // Clave interna para caché de sesión / navegador
-    const STORAGE_KEY = 'navidad_2026_2027_votos_v1';
+  // Días del 22 Dic 2026 al 10 Ene 2027 excluyendo: 24, 25, 31 Dic y 1, 5, 6 Ene
+  const DAYS = [
+    { id: "2026-12-22", label: "Martes 22 Dic" },
+    { id: "2026-12-23", label: "Miércoles 23 Dic" },
+    { id: "2026-12-26", label: "Sábado 26 Dic" },
+    { id: "2026-12-27", label: "Domingo 27 Dic" },
+    { id: "2026-12-28", label: "Lunes 28 Dic" },
+    { id: "2026-12-29", label: "Martes 29 Dic" },
+    { id: "2026-12-30", label: "Miércoles 30 Dic" },
+    { id: "2027-01-02", label: "Sábado 2 Ene" },
+    { id: "2027-01-03", label: "Domingo 3 Ene" },
+    { id: "2027-01-04", label: "Lunes 4 Ene" },
+    { id: "2027-01-07", label: "Jueves 7 Ene" },
+    { id: "2027-01-08", label: "Viernes 8 Ene" },
+    { id: "2027-01-09", label: "Sábado 9 Ene" },
+    { id: "2027-01-10", label: "Domingo 10 Ene" }
+  ];
 
-    // Estado global de la aplicación
-    const state = {
-      activeTab: 'vote', // 'vote' | 'results'
-      voterName: '',
-      // Set de strings con formato "<dayId>__Comida" o "<dayId>__Cena"
-      currentSelections: new Set(),
-      // Array de objetos voto: [{ id, name, selections: string[], updatedAt }]
-      allVotes: [],
-      rankingFilter: 'all', // 'all' | 'Comida' | 'Cena'
-      manageMode: false,
-      pendingDeleteId: null,
-      // Backend activo: 'firebase' | 'local'
-      backendMode: 'local',
-      db: null,
-      auth: null,
-      user: null,
-      appId: 'navidad-2026-2027'
-    };
+  let allVotes = {}; // { "nombre_normalizado": { name: "Carlos", choices: ["2026-12-22_comida", ...] } }
 
-    // Referencias DOM
-    const dom = {
-      syncDot: document.getElementById('syncDot'),
-      syncLabel: document.getElementById('syncLabel'),
-      tabVoteBtn: document.getElementById('tabVoteBtn'),
-      tabResultsBtn: document.getElementById('tabResultsBtn'),
-      participantsCountPill: document.getElementById('participantsCountPill'),
-      toastBanner: document.getElementById('toastBanner'),
-      toastIcon: document.getElementById('toastIcon'),
-      toastMessage: document.getElementById('toastMessage'),
-      closeToastBtn: document.getElementById('closeToastBtn'),
-      voteView: document.getElementById('voteView'),
-      resultsView: document.getElementById('resultsView'),
-      voterNameInput: document.getElementById('voterNameInput'),
-      existingVoterHint: document.getElementById('existingVoterHint'),
-      selectAllComidasBtn: document.getElementById('selectAllComidasBtn'),
-      selectAllCenasBtn: document.getElementById('selectAllCenasBtn'),
-      selectEverythingBtn: document.getElementById('selectEverythingBtn'),
-      clearSelectionBtn: document.getElementById('clearSelectionBtn'),
-      mySelectionCounter: document.getElementById('mySelectionCounter'),
-      decemberList: document.getElementById('decemberList'),
-      januaryList: document.getElementById('januaryList'),
-      submitVoteBtn: document.getElementById('submitVoteBtn'),
-      winnerBadgeLabel: document.getElementById('winnerBadgeLabel'),
-      winnerTitle: document.getElementById('winnerTitle'),
-      winnerSubtitle: document.getElementById('winnerSubtitle'),
-      winnerVotersBox: document.getElementById('winnerVotersBox'),
-      winnerVotersList: document.getElementById('winnerVotersList'),
-      shareWhatsappResultsLink: document.getElementById('shareWhatsappResultsLink'),
-      copyShareLinkBtn: document.getElementById('copyShareLinkBtn'),
-      totalVotersText: document.getElementById('totalVotersText'),
-      toggleManageVotesBtn: document.getElementById('toggleManageVotesBtn'),
-      votersChipsContainer: document.getElementById('votersChipsContainer'),
-      rankFilterBtns: Array.from(document.querySelectorAll('.rank-filter-btn')),
-      rankingList: document.getElementById('rankingList'),
-      summaryMatrixBody: document.getElementById('summaryMatrixBody'),
-      confirmModal: document.getElementById('confirmModal'),
-      confirmModalText: document.getElementById('confirmModalText'),
-      cancelModalBtn: document.getElementById('cancelModalBtn'),
-      confirmModalBtn: document.getElementById('confirmModalBtn')
-    };
+  function renderDays() {
+    const container = document.getElementById("days-container");
+    container.innerHTML = DAYS.map(d => `
+      <div class="day-row">
+        <div>
+          <div class="day-name">${d.label}</div>
+        </div>
+        <div class="options">
+          <label class="opt-pill" id="pill-${d.id}-comida">
+            <input type="checkbox" value="${d.id}_comida" onchange="updatePillStyle(this)">
+            ☀️ Comida
+          </label>
+          <label class="opt-pill" id="pill-${d.id}-cena">
+            <input type="checkbox" value="${d.id}_cena" onchange="updatePillStyle(this)">
+            🌙 Cena
+          </label>
+        </div>
+      </div>
+    `).join("");
+  }
 
-    /**
-     * Normaliza un nombre para usarlo como identificador único y evitar duplicados por mayúsculas/espacios.
-     */
-    function slugifyName(name) {
-      return name
-        .trim()
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '') || 'anonimo';
+  function updatePillStyle(checkbox) {
+    const pill = checkbox.parentElement;
+    const isComida = checkbox.value.endsWith("_comida");
+    pill.classList.toggle(isComida ? "checked-comida" : "checked-cena", checkbox.checked);
+  }
+
+  function toggleAll(type) {
+    document.querySelectorAll(`input[type="checkbox"][value$="_${type}"]`).forEach(cb => {
+      cb.checked = true;
+      updatePillStyle(cb);
+    });
+  }
+
+  function clearSelection() {
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.checked = false;
+      updatePillStyle(cb);
+    });
+  }
+
+  async function loadVotes() {
+    const statusEl = document.getElementById("sync-status");
+    if (!FIREBASE_URL) {
+      allVotes = JSON.parse(localStorage.getItem("navidad_votes_2026") || "{}");
+      statusEl.className = "status-banner status-warn";
+      statusEl.textContent = "⚠️ Modo local: añade tu FIREBASE_URL en el código para compartir votos entre todos.";
+      updateCounts();
+      return;
     }
 
-    /**
-     * Muestra un banner de notificación amigable (sin alert).
-     */
-    function showToast(message, type = 'success') {
-      if (!dom.toastBanner) return;
-      dom.toastBanner.classList.remove(
-        'hidden',
-        'bg-pine-50', 'border-pine-200', 'text-pine-900',
-        'bg-berry-50', 'border-berry-200', 'text-berry-800',
-        'bg-amber-50', 'border-gold-200', 'text-stone-800'
-      );
+    try {
+      const res = await fetch(`${FIREBASE_URL}/votos.json`);
+      const data = await res.json();
+      allVotes = data || {};
+      statusEl.className = "status-banner status-ok";
+      statusEl.textContent = "☁️ Conectado en tiempo real: todos ven los votos de todos.";
+    } catch (e) {
+      statusEl.className = "status-banner status-warn";
+      statusEl.textContent = "⚠️ Error al conectar con la base de datos.";
+    }
+    updateCounts();
+  }
 
-      if (type === 'error') {
-        dom.toastBanner.classList.add('bg-berry-50', 'border-berry-200', 'text-berry-800');
-        dom.toastIcon.textContent = '⚠️';
-      } else if (type === 'info') {
-        dom.toastBanner.classList.add('bg-amber-50', 'border-gold-200', 'text-stone-800');
-        dom.toastIcon.textContent = 'ℹ️';
-      } else {
-        dom.toastBanner.classList.add('bg-pine-50', 'border-pine-200', 'text-pine-900');
-        dom.toastIcon.textContent = '✅';
-      }
-
-      dom.toastMessage.textContent = message;
-      window.clearTimeout(showToast._timer);
-      showToast._timer = window.setTimeout(() => {
-        dom.toastBanner.classList.add('hidden');
-      }, 4500);
+  async function submitVote() {
+    const rawName = document.getElementById("voter-name").value.trim();
+    if (!rawName) {
+      alert("Por favor, escribe tu nombre antes de guardar.");
+      return;
     }
 
-    /**
-     * Actualiza el indicador visual del modo de sincronización.
-     */
-    function updateSyncBadge(mode, text) {
-      if (!dom.syncDot || !dom.syncLabel) return;
-      dom.syncLabel.textContent = text;
-      dom.syncDot.className = 'w-2 h-2 rounded-full ' + (
-        mode === 'firebase' ? 'bg-emerald-500' : 'bg-amber-500'
-      );
+    const selected = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+    if (selected.length === 0) {
+      alert("Marca al menos una comida o cena.");
+      return;
     }
 
-    /**
-     * Codifica y decodifica votos en parámetro de URL (?v=...) usando UTF-8 seguro
-     * para que al compartir el enlace de GitHub Pages por WhatsApp se conserven los votos.
-     */
-    function encodeVotesToUrlParam(votes) {
+    const key = rawName.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[.#$\[\]]/g, "_");
+    const payload = { name: rawName, choices: selected, updatedAt: new Date().toISOString() };
+
+    const btn = document.getElementById("btn-save");
+    btn.disabled = true;
+    btn.textContent = "Guardando...";
+
+    if (FIREBASE_URL) {
       try {
-        // Formato compacto: [[name, [indices...]], ...]
-        const optionKeys = [];
-        VALID_DAYS.forEach((d) => {
-          optionKeys.push(`${d.id}__Comida`);
-          optionKeys.push(`${d.id}__Cena`);
+        await fetch(`${FIREBASE_URL}/votos/${encodeURIComponent(key)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
         });
-        const keyToIdx = new Map(optionKeys.map((k, i) => [k, i]));
-
-        const compact = votes.map((v) => [
-          v.name,
-          (v.selections || [])
-            .map((sel) => keyToIdx.get(sel))
-            .filter((idx) => typeof idx === 'number')
-        ]);
-
-        const json = JSON.stringify(compact);
-        const bytes = new TextEncoder().encode(json);
-        let binary = '';
-        bytes.forEach((b) => { binary += String.fromCharCode(b); });
-        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        await loadVotes();
       } catch (e) {
-        return '';
+        alert("Hubo un error al guardar en la nube. Inténtalo de nuevo.");
       }
+    } else {
+      allVotes[key] = payload;
+      localStorage.setItem("navidad_votes_2026", JSON.stringify(allVotes));
+      updateCounts();
     }
 
-    function decodeVotesFromUrlParam(encoded) {
-      try {
-        if (!encoded) return [];
-        const optionKeys = [];
-        VALID_DAYS.forEach((d) => {
-          optionKeys.push(`${d.id}__Comida`);
-          optionKeys.push(`${d.id}__Cena`);
-        });
+    btn.disabled = false;
+    btn.textContent = "Guardar mi voto ✅";
+    switchTab("resultados");
+  }
 
-        let b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
-        while (b64.length % 4) b64 += '=';
-        const binary = atob(b64);
-        const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-        const json = new TextDecoder().decode(bytes);
-        const parsed = JSON.parse(json);
+  function updateCounts() {
+    const count = Object.keys(allVotes).length;
+    document.getElementById("count-votos").textContent = count;
+    document.getElementById("total-people").textContent = count;
+    renderResults();
+  }
 
-        if (!Array.isArray(parsed)) return [];
-        return parsed
-          .filter((item) => Array.isArray(item) && typeof item[0] === 'string' && Array.isArray(item[1]))
-          .map(([name, indices]) => ({
-            id: slugifyName(name),
-            name: name.trim(),
-            selections: indices
-              .map((i) => optionKeys[i])
-              .filter(Boolean),
-            updatedAt: Date.now()
-          }));
-      } catch (e) {
-        return [];
-      }
-    }
+  function renderResults() {
+    const voters = Object.values(allVotes);
+    const totalVoters = voters.length;
+    const tally = {};
 
-    /**
-     * Mezcla votos locales y votos recibidos por enlace URL (?v=...) sin perder ninguno.
-     */
-    function loadLocalAndUrlVotes() {
-      let localVotes = [];
-      try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) localVotes = parsed;
-        }
-      } catch (e) {
-        // Ignorar si el navegador restringe el almacenamiento
-      }
+    DAYS.forEach(d => {
+      tally[`${d.id}_comida`] = { label: `${d.label} — ☀️ Comida`, voters: [] };
+      tally[`${d.id}_cena`] = { label: `${d.label} — 🌙 Cena`, voters: [] };
+    });
 
-      const params = new URLSearchParams(window.location.search);
-      const urlVotes = decodeVotesFromUrlParam(params.get('v'));
-
-      const mergedMap = new Map();
-      localVotes.forEach((v) => {
-        if (v && v.id) mergedMap.set(v.id, v);
+    voters.forEach(v => {
+      (v.choices || []).forEach(choice => {
+        if (tally[choice]) tally[choice].voters.push(v.name);
       });
-      urlVotes.forEach((v) => {
-        if (v && v.id && !mergedMap.has(v.id)) {
-          mergedMap.set(v.id, v);
-        }
-      });
+    });
 
-      state.allVotes = Array.from(mergedMap.values());
-      persistLocalVotes();
+    const sorted = Object.values(tally).sort((a, b) => b.voters.length - a.voters.length);
+    const maxVotes = sorted.length > 0 ? sorted[0].voters.length : 0;
+
+    // Ganador(es)
+    const winnerBox = document.getElementById("winner-content");
+    if (maxVotes === 0) {
+      winnerBox.innerHTML = "Aún no hay votos registrados.";
+    } else {
+      const winners = sorted.filter(item => item.voters.length === maxVotes);
+      winnerBox.innerHTML = winners.map(w => `
+        <div class="winner-item">${w.label} (${w.voters.length} ${w.voters.length === 1 ? "voto" : "votos"})</div>
+        <div class="winner-names">Van: ${w.voters.join(", ")}</div>
+      `).join("<hr style='border:0;border-top:1px solid #f59e0b;margin:0.6rem 0'>");
     }
 
-    function persistLocalVotes() {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.allVotes));
-      } catch (e) {
-        // Ignorar si no está disponible
-      }
-      // Actualizar URL silenciosamente para que copiar la barra de direcciones incluya los votos
-      try {
-        const encoded = encodeVotesToUrlParam(state.allVotes);
-        const url = new URL(window.location.href);
-        if (encoded && state.allVotes.length > 0) {
-          url.searchParams.set('v', encoded);
-        } else {
-          url.searchParams.delete('v');
-        }
-        window.history.replaceState({}, '', url.toString());
-      } catch (e) {
-        // Ignorar si history.replaceState no está permitido
-      }
-    }
+    // Ranking completo (solo opciones con >= 1 voto, o todas si nadie votó)
+    const activeOptions = sorted.filter(item => item.voters.length > 0);
+    const listToShow = activeOptions.length > 0 ? activeOptions : sorted;
 
-    /**
-     * Inicializa Firebase si hay configuración disponible; en caso contrario usa modo local/URL.
-     */
-    async function initStorageBackend() {
-      let firebaseConfig = null;
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        try {
-          firebaseConfig = JSON.parse(__firebase_config);
-        } catch (e) {
-          firebaseConfig = null;
-        }
-      } else if (CUSTOM_FIREBASE_CONFIG && typeof CUSTOM_FIREBASE_CONFIG === 'object') {
-        firebaseConfig = CUSTOM_FIREBASE_CONFIG;
-      }
-
-      if (typeof __app_id !== 'undefined' && __app_id) {
-        state.appId = __app_id;
-      }
-
-      if (!firebaseConfig) {
-        state.backendMode = 'local';
-        updateSyncBadge('local', 'Modo enlace WhatsApp');
-        loadLocalAndUrlVotes();
-        refreshAllUI();
-        return;
-      }
-
-      try {
-        const app = initializeApp(firebaseConfig);
-        state.auth = getAuth(app);
-        state.db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(state.auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(state.auth);
-        }
-
-        state.user = state.auth.currentUser;
-        if (!state.user) {
-          throw new Error('No se pudo autenticar usuario');
-        }
-
-        state.backendMode = 'firebase';
-        updateSyncBadge('firebase', 'Sincronizado en vivo');
-
-        const votesColRef = collection(state.db, 'artifacts', state.appId, 'public', 'data', 'christmas_poll_votes');
-        onSnapshot(
-          votesColRef,
-          (snapshot) => {
-            const list = [];
-            snapshot.forEach((docSnap) => {
-              const data = docSnap.data();
-              if (data && typeof data.name === 'string') {
-                list.push({
-                  id: docSnap.id,
-                  name: data.name,
-                  selections: Array.isArray(data.selections) ? data.selections : [],
-                  updatedAt: data.updatedAt || 0
-                });
-              }
-            });
-            state.allVotes = list;
-            refreshAllUI();
-          },
-          (err) => {
-            // Fallback limpio a modo local si hay error de red o permisos
-            state.backendMode = 'local';
-            updateSyncBadge('local', 'Modo enlace WhatsApp');
-            loadLocalAndUrlVotes();
-            refreshAllUI();
-          }
-        );
-      } catch (err) {
-        state.backendMode = 'local';
-        updateSyncBadge('local', 'Modo enlace WhatsApp');
-        loadLocalAndUrlVotes();
-        refreshAllUI();
-      }
-    }
-
-    /**
-     * Guarda o actualiza el voto de un participante.
-     */
-    async function saveParticipantVote(name, selectionsArray) {
-      const cleanName = name.trim();
-      const voterId = slugifyName(cleanName);
-      const payload = {
-        id: voterId,
-        name: cleanName,
-        selections: selectionsArray,
-        updatedAt: Date.now()
-      };
-
-      if (state.backendMode === 'firebase' && state.db && state.user) {
-        const docRef = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'christmas_poll_votes', voterId);
-        await setDoc(docRef, payload);
-      } else {
-        const idx = state.allVotes.findIndex((v) => v.id === voterId);
-        if (idx >= 0) {
-          state.allVotes[idx] = payload;
-        } else {
-          state.allVotes.push(payload);
-        }
-        persistLocalVotes();
-        refreshAllUI();
-      }
-    }
-
-    /**
-     * Elimina un voto por ID.
-     */
-    async function removeParticipantVote(voterId) {
-      if (state.backendMode === 'firebase' && state.db && state.user) {
-        const docRef = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'christmas_poll_votes', voterId);
-        await deleteDoc(docRef);
-      } else {
-        state.allVotes = state.allVotes.filter((v) => v.id !== voterId);
-        persistLocalVotes();
-        refreshAllUI();
-      }
-    }
-
-    /**
-     * Renderiza las tarjetas de días para votar (Diciembre y Enero).
-     */
-    function renderVotingDays() {
-      const decDays = VALID_DAYS.filter((d) => d.month === 'dec');
-      const janDays = VALID_DAYS.filter((d) => d.month === 'jan');
-
-      dom.decemberList.innerHTML = decDays.map((d) => buildDayVoteCard(d)).join('');
-      dom.januaryList.innerHTML = janDays.map((d) => buildDayVoteCard(d)).join('');
-
-      document.querySelectorAll('.meal-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.optionKey;
-          if (!key) return;
-          if (state.currentSelections.has(key)) {
-            state.currentSelections.delete(key);
-          } else {
-            state.currentSelections.add(key);
-          }
-          renderVotingDays();
-          updateMySelectionCounter();
-        });
-      });
-
-      updateMySelectionCounter();
-    }
-
-    /**
-     * Construye el HTML de cada tarjeta de día con botones independientes de Comida y Cena.
-     */
-    function buildDayVoteCard(day) {
-      const comidaKey = `${day.id}__Comida`;
-      const cenaKey = `${day.id}__Cena`;
-      const hasComida = state.currentSelections.has(comidaKey);
-      const hasCena = state.currentSelections.has(cenaKey);
-      const anySelected = hasComida || hasCena;
-
-      const cardClasses = anySelected
-        ? 'rounded-2xl border-2 border-pine-600/70 bg-pine-50/40 p-3.5 transition'
-        : (day.isWeekend
-            ? 'rounded-2xl border border-gold-200 bg-amber-50/50 p-3.5 transition'
-            : 'rounded-2xl border border-stone-200 bg-stone-50/60 p-3.5 transition');
-
-      const comidaBtnClasses = hasComida
-        ? 'meal-btn flex-1 py-2.5 px-3 rounded-xl border-2 border-amber-500 bg-amber-500 text-white font-bold text-xs sm:text-sm shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer'
-        : 'meal-btn flex-1 py-2.5 px-3 rounded-xl border border-stone-300 bg-white text-stone-700 hover:border-amber-400 hover:bg-amber-50/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer';
-
-      const cenaBtnClasses = hasCena
-        ? 'meal-btn flex-1 py-2.5 px-3 rounded-xl border-2 border-pine-700 bg-pine-700 text-white font-bold text-xs sm:text-sm shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer'
-        : 'meal-btn flex-1 py-2.5 px-3 rounded-xl border border-stone-300 bg-white text-stone-700 hover:border-pine-600 hover:bg-pine-50/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer';
-
+    document.getElementById("ranking-container").innerHTML = listToShow.map(item => {
+      const pct = totalVoters > 0 ? Math.round((item.voters.length / totalVoters) * 100) : 0;
       return `
-        <div class="${cardClasses}">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <span class="font-bold text-sm sm:text-base text-stone-900">${day.label}</span>
-            ${day.tag ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-stone-200 text-stone-600 shrink-0">${day.tag}</span>` : ''}
+        <div class="rank-item">
+          <div class="rank-header">
+            <span>${item.label}</span>
+            <span>${item.voters.length} (${pct}%)</span>
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" data-option-key="${comidaKey}" aria-pressed="${hasComida}" class="${comidaBtnClasses}">
-              <span>☀️</span>
-              <span>Comida</span>
-              ${hasComida ? '<span>✓</span>' : ''}
-            </button>
-            <button type="button" data-option-key="${cenaKey}" aria-pressed="${hasCena}" class="${cenaBtnClasses}">
-              <span>🌙</span>
-              <span>Cena</span>
-              ${hasCena ? '<span>✓</span>' : ''}
-            </button>
-          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <div class="voters-list">${item.voters.length ? item.voters.join(", ") : "Nadie todavía"}</div>
         </div>
       `;
-    }
+    }).join("");
 
-    function updateMySelectionCounter() {
-      const count = state.currentSelections.size;
-      if (dom.mySelectionCounter) {
-        dom.mySelectionCounter.textContent =
-          count === 1 ? '1 opción marcada' : `${count} opciones marcadas`;
-      }
-    }
+    // Lista de participantes
+    document.getElementById("people-container").innerHTML = totalVoters
+      ? voters.map(v => `• <strong>${v.name}</strong> (${(v.choices || []).length} opciones)`).join("<br>")
+      : "Nadie ha votado aún.";
+  }
 
-    /**
-     * Calcula las estadísticas completas para la pestaña Resultados.
-     */
-    function computePollStats() {
-      const totalVoters = state.allVotes.length;
-      const slots = [];
+  function switchTab(tab) {
+    document.getElementById("view-votar").classList.toggle("hidden", tab !== "votar");
+    document.getElementById("view-resultados").classList.toggle("hidden", tab !== "resultados");
+    document.getElementById("tab-votar").classList.toggle("active", tab === "votar");
+    document.getElementById("tab-resultados").classList.toggle("active", tab === "resultados");
+    if (tab === "resultados") loadVotes();
+  }
 
-      VALID_DAYS.forEach((day) => {
-        ['Comida', 'Cena'].forEach((meal) => {
-          const key = `${day.id}__${meal}`;
-          const voters = [];
-          state.allVotes.forEach((v) => {
-            if (Array.isArray(v.selections) && v.selections.includes(key)) {
-              voters.push(v.name);
-            }
-          });
-          slots.push({
-            key,
-            dayId: day.id,
-            dayLabel: day.label,
-            shortLabel: day.shortLabel,
-            isWeekend: day.isWeekend,
-            tag: day.tag,
-            meal,
-            count: voters.length,
-            voters,
-            percentage: totalVoters > 0 ? Math.round((voters.length / totalVoters) * 100) : 0
-          });
-        });
-      });
+  function shareWhatsApp() {
+    const voters = Object.values(allVotes);
+    if (!voters.length) return alert("Aún no hay votos para compartir.");
 
-      const ranked = [...slots].sort((a, b) => {
-        if (b.count !== a.count) return b.count - a.count;
-        return a.key.localeCompare(b.key);
-      });
+    const tally = {};
+    DAYS.forEach(d => {
+      tally[`${d.id}_comida`] = { label: `${d.label} (Comida)`, count: 0 };
+      tally[`${d.id}_cena`] = { label: `${d.label} (Cena)`, count: 0 };
+    });
+    voters.forEach(v => (v.choices || []).forEach(c => { if (tally[c]) tally[c].count++; }));
+    const top = Object.values(tally).sort((a, b) => b.count - a.count).slice(0, 3).filter(x => x.count > 0);
 
-      const maxVotes = ranked.length > 0 ? ranked[0].count : 0;
-      const winners = maxVotes > 0 ? ranked.filter((s) => s.count === maxVotes) : [];
+    const text = `🎄 *Encuesta Comida/Cena Navideña* (${voters.length} votos)\n\n` +
+      `🏆 *Top opciones ahora mismo:*\n` +
+      top.map((t, i) => `${i + 1}. ${t.label}: *${t.count} votos*`).join("\n") +
+      `\n\n👉 Vota o mira los detalles aquí:\n${window.location.href}`;
 
-      return { totalVoters, slots, ranked, maxVotes, winners };
-    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+  }
 
-    /**
-     * Renderiza la vista de resultados: tarjeta ganadora, ranking, matriz y enlaces WhatsApp.
-     */
-    function renderResults() {
-      const { totalVoters, slots, ranked, maxVotes, winners } = computePollStats();
-
-      // Actualizar contadores globales
-      dom.participantsCountPill.textContent = String(totalVoters);
-      dom.totalVotersText.textContent = String(totalVoters);
-
-      // 1. Tarjeta de Opción Ganadora
-      if (totalVoters === 0 || maxVotes === 0) {
-        dom.winnerBadgeLabel.textContent = 'Opción más votada';
-        dom.winnerTitle.textContent = totalVoters === 0
-          ? 'Aún no hay votos registrados'
-          : 'Ningún día tiene votos todavía';
-        dom.winnerSubtitle.textContent = 'Vota en la pestaña "Votar" para ver qué día y turno gana.';
-        dom.winnerVotersBox.classList.add('hidden');
-      } else if (winners.length === 1) {
-        const w = winners[0];
-        const mealIcon = w.meal === 'Comida' ? '☀️' : '🌙';
-        dom.winnerBadgeLabel.textContent = '🏆 Opción ganadora';
-        dom.winnerTitle.textContent = `${w.dayLabel} — ${mealIcon} ${w.meal}`;
-        dom.winnerSubtitle.textContent = `${w.count} de ${totalVoters} ${totalVoters === 1 ? 'persona' : 'personas'} (${w.percentage}%) pueden ese día.`;
-        dom.winnerVotersBox.classList.remove('hidden');
-        dom.winnerVotersList.innerHTML = w.voters
-          .map((n) => `<span class="px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-bold">${escapeHtml(n)}</span>`)
-          .join('');
-      } else {
-        // Empate en primer puesto
-        dom.winnerBadgeLabel.textContent = `🤝 Empate en 1er puesto (${maxVotes} votos cada uno)`;
-        dom.winnerTitle.textContent = winners
-          .map((w) => `${w.shortLabel} (${w.meal})`)
-          .join(' • ');
-        dom.winnerSubtitle.textContent = `Hay ${winners.length} opciones empatadas con ${maxVotes} de ${totalVoters} votos (${winners[0].percentage}%).`;
-        dom.winnerVotersBox.classList.add('hidden');
-      }
-
-      // 2. Lista de participantes
-      if (totalVoters === 0) {
-        dom.votersChipsContainer.innerHTML = '<span class="text-sm text-stone-400">Nadie ha votado todavía.</span>';
-      } else {
-        dom.votersChipsContainer.innerHTML = state.allVotes
-          .map((v) => {
-            const count = (v.selections || []).length;
-            return `
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-stone-100 border border-stone-200 text-xs font-bold text-stone-800">
-                <span>👤 ${escapeHtml(v.name)}</span>
-                <span class="text-stone-400 font-semibold">(${count})</span>
-                ${
-                  state.manageMode
-                    ? `<button type="button" data-delete-voter="${v.id}" data-delete-name="${escapeHtml(v.name)}" aria-label="Eliminar voto de ${escapeHtml(v.name)}" class="ml-1 text-berry-700 hover:text-berry-800 font-extrabold cursor-pointer">✕</button>`
-                    : ''
-                }
-              </span>
-            `;
-          })
-          .join('');
-
-        dom.votersChipsContainer.querySelectorAll('button[data-delete-voter]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            openDeleteModal(btn.dataset.deleteVoter, btn.dataset.deleteName);
-          });
-        });
-      }
-
-      // 3. Ranking filtrado
-      const filteredRanking = ranked.filter((item) => {
-        if (state.rankingFilter === 'all') return true;
-        return item.meal === state.rankingFilter;
-      });
-
-      dom.rankingList.innerHTML = filteredRanking
-        .map((item, idx) => {
-          const isWinner = maxVotes > 0 && item.count === maxVotes;
-          const mealBadge = item.meal === 'Comida'
-            ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">☀️ Comida</span>'
-            : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">🌙 Cena</span>';
-
-          const barColor = isWinner ? 'bg-pine-700' : (item.meal === 'Comida' ? 'bg-amber-500' : 'bg-indigo-600');
-          const rowBorder = isWinner ? 'border-pine-600 bg-pine-50/40' : 'border-stone-200 bg-stone-50/50';
-
-          return `
-            <div class="rounded-2xl border ${rowBorder} p-3.5 sm:p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="w-6 h-6 rounded-full ${isWinner ? 'bg-pine-700 text-white' : 'bg-stone-200 text-stone-700'} text-xs font-extrabold flex items-center justify-center">
-                    ${idx + 1}
-                  </span>
-                  <span class="font-bold text-sm sm:text-base text-stone-900">${item.dayLabel}</span>
-                  ${mealBadge}
-                </div>
-                <div class="text-right">
-                  <span class="text-sm sm:text-base font-extrabold text-stone-900">${item.count}</span>
-                  <span class="text-xs text-stone-500 font-semibold">/ ${totalVoters} (${item.percentage}%)</span>
-                </div>
-              </div>
-
-              <!-- Barra de progreso -->
-              <div class="w-full h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
-                <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${item.percentage}%"></div>
-              </div>
-
-              <!-- Nombres de votantes -->
-              <div class="mt-2 text-xs text-stone-600">
-                ${
-                  item.voters.length > 0
-                    ? `<span class="font-semibold text-stone-700">Votan:</span> ${item.voters.map(escapeHtml).join(', ')}`
-                    : '<span class="text-stone-400">Sin votos aún</span>'
-                }
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-
-      // 4. Matriz resumen día a día
-      const slotMap = new Map(slots.map((s) => [s.key, s]));
-      dom.summaryMatrixBody.innerHTML = VALID_DAYS.map((day) => {
-        const cSlot = slotMap.get(`${day.id}__Comida`);
-        const nSlot = slotMap.get(`${day.id}__Cena`);
-        const cTop = maxVotes > 0 && cSlot.count === maxVotes;
-        const nTop = maxVotes > 0 && nSlot.count === maxVotes;
-
-        return `
-          <tr class="${day.isWeekend ? 'bg-amber-50/40' : ''}">
-            <td class="py-2.5 px-3 font-semibold text-stone-800">
-              <div>${day.label}</div>
-              ${day.tag ? `<div class="text-[11px] text-stone-400 font-medium">${day.tag}</div>` : ''}
-            </td>
-            <td class="py-2.5 px-3 text-center">
-              <span class="inline-block min-w-[2.25rem] px-2.5 py-1 rounded-xl text-xs font-extrabold ${
-                cTop
-                  ? 'bg-pine-700 text-white'
-                  : (cSlot.count > 0 ? 'bg-amber-100 text-amber-900' : 'bg-stone-100 text-stone-400')
-              }">
-                ${cSlot.count}
-              </span>
-            </td>
-            <td class="py-2.5 px-3 text-center">
-              <span class="inline-block min-w-[2.25rem] px-2.5 py-1 rounded-xl text-xs font-extrabold ${
-                nTop
-                  ? 'bg-pine-700 text-white'
-                  : (nSlot.count > 0 ? 'bg-indigo-100 text-indigo-900' : 'bg-stone-100 text-stone-400')
-              }">
-                ${nSlot.count}
-              </span>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      // 5. Actualizar enlace de compartir por WhatsApp
-      const shareMessage = buildWhatsappShareSummary(totalVoters, ranked, winners, maxVotes);
-      dom.shareWhatsappResultsLink.href = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
-    }
-
-    /**
-     * Genera un resumen textual limpio con resultados + enlace para WhatsApp.
-     */
-    function buildWhatsappShareSummary(totalVoters, ranked, winners, maxVotes) {
-      const currentUrl = window.location.href;
-      const lines = [];
-      lines.push(`🎄 *Comida o Cena Navideña — Encuesta*`);
-
-      if (totalVoters === 0 || maxVotes === 0) {
-        lines.push(`¡Entra aquí para votar qué día y turno (Comida o Cena) te viene mejor!`);
-        lines.push(currentUrl);
-        return lines.join('\n');
-      }
-
-      lines.push(`👥 *Participantes (${totalVoters}):* ${state.allVotes.map((v) => v.name).join(', ')}`);
-      lines.push('');
-
-      if (winners.length === 1) {
-        const w = winners[0];
-        lines.push(`🏆 *Va ganando:* ${w.dayLabel} — *${w.meal}* (${w.count}/${totalVoters} votos)`);
-      } else {
-        lines.push(`🤝 *Empate en cabeza (${maxVotes}/${totalVoters} votos):*`);
-        winners.forEach((w) => {
-          lines.push(`• ${w.dayLabel} — *${w.meal}*`);
-        });
-      }
-
-      const top3 = ranked.filter((r) => r.count > 0).slice(0, 3);
-      if (top3.length > 1) {
-        lines.push('');
-        lines.push(`📊 *Top opciones:*`);
-        top3.forEach((item, idx) => {
-          lines.push(`${idx + 1}. ${item.shortLabel} (${item.meal}): ${item.count} votos`);
-        });
-      }
-
-      lines.push('');
-      lines.push(`👉 Vota o mira todos los resultados aquí:\n${currentUrl}`);
-      return lines.join('\n');
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    /**
-     * Cambia entre pestaña Votar y Resultados.
-     */
-    function switchTab(tab) {
-      state.activeTab = tab;
-      const isVote = tab === 'vote';
-
-      dom.voteView.classList.toggle('hidden', !isVote);
-      dom.resultsView.classList.toggle('hidden', isVote);
-
-      dom.tabVoteBtn.setAttribute('aria-selected', String(isVote));
-      dom.tabResultsBtn.setAttribute('aria-selected', String(!isVote));
-
-      dom.tabVoteBtn.className =
-        'tab-btn py-2.5 px-4 rounded-xl text-sm sm:text-base font-bold transition cursor-pointer flex items-center justify-center gap-2 ' +
-        (isVote ? 'bg-white text-pine-800 shadow-xs' : 'text-stone-600 hover:text-stone-900');
-
-      dom.tabResultsBtn.className =
-        'tab-btn py-2.5 px-4 rounded-xl text-sm sm:text-base font-bold transition cursor-pointer flex items-center justify-center gap-2 ' +
-        (!isVote ? 'bg-white text-pine-800 shadow-xs' : 'text-stone-600 hover:text-stone-900');
-
-      if (!isVote) {
-        renderResults();
-      }
-    }
-
-    /**
-     * Comprueba si el nombre escrito ya existe en los votos para precargar su selección.
-     */
-    function checkExistingVoterByName(rawName) {
-      const slug = slugifyName(rawName);
-      if (!rawName.trim()) {
-        dom.existingVoterHint.classList.add('hidden');
-        return;
-      }
-      const existing = state.allVotes.find((v) => v.id === slug);
-      if (existing) {
-        state.currentSelections = new Set(existing.selections || []);
-        dom.existingVoterHint.classList.remove('hidden');
-        renderVotingDays();
-      } else {
-        dom.existingVoterHint.classList.add('hidden');
-      }
-    }
-
-    /**
-     * Copia el enlace actual al portapapeles de forma compatible con iframes y móviles.
-     */
-    function copyCurrentUrlToClipboard() {
-      const urlToCopy = window.location.href;
-      const tempInput = document.createElement('textarea');
-      tempInput.value = urlToCopy;
-      tempInput.setAttribute('readonly', '');
-      tempInput.style.position = 'fixed';
-      tempInput.style.opacity = '0';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      tempInput.setSelectionRange(0, urlToCopy.length);
-
-      let success = false;
-      try {
-        success = document.execCommand('copy');
-      } catch (e) {
-        success = false;
-      }
-      document.body.removeChild(tempInput);
-
-      if (success) {
-        showToast('¡Enlace copiado! Pégalo en tu grupo de WhatsApp.', 'success');
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard
-          .writeText(urlToCopy)
-          .then(() => showToast('¡Enlace copiado! Pégalo en tu grupo de WhatsApp.', 'success'))
-          .catch(() => showToast('Copia la dirección web de tu navegador para compartirla.', 'info'));
-      } else {
-        showToast('Copia la dirección web de tu navegador para compartirla.', 'info');
-      }
-    }
-
-    function openDeleteModal(voterId, voterName) {
-      state.pendingDeleteId = voterId;
-      dom.confirmModalText.textContent = `¿Seguro que quieres eliminar el voto de "${voterName}"?`;
-      dom.confirmModal.classList.remove('hidden');
-    }
-
-    function closeDeleteModal() {
-      state.pendingDeleteId = null;
-      dom.confirmModal.classList.add('hidden');
-    }
-
-    function refreshAllUI() {
-      renderVotingDays();
-      renderResults();
-    }
-
-    /**
-     * Enlaza todos los eventos interactivos de la interfaz.
-     */
-    function bindEvents() {
-      dom.tabVoteBtn.addEventListener('click', () => switchTab('vote'));
-      dom.tabResultsBtn.addEventListener('click', () => switchTab('results'));
-      dom.closeToastBtn.addEventListener('click', () => dom.toastBanner.classList.add('hidden'));
-
-      let nameDebounce = null;
-      dom.voterNameInput.addEventListener('input', (e) => {
-        state.voterName = e.target.value;
-        window.clearTimeout(nameDebounce);
-        nameDebounce = window.setTimeout(() => {
-          checkExistingVoterByName(state.voterName);
-        }, 250);
-      });
-
-      dom.selectAllComidasBtn.addEventListener('click', () => {
-        VALID_DAYS.forEach((d) => state.currentSelections.add(`${d.id}__Comida`));
-        renderVotingDays();
-      });
-
-      dom.selectAllCenasBtn.addEventListener('click', () => {
-        VALID_DAYS.forEach((d) => state.currentSelections.add(`${d.id}__Cena`));
-        renderVotingDays();
-      });
-
-      dom.selectEverythingBtn.addEventListener('click', () => {
-        VALID_DAYS.forEach((d) => {
-          state.currentSelections.add(`${d.id}__Comida`);
-          state.currentSelections.add(`${d.id}__Cena`);
-        });
-        renderVotingDays();
-      });
-
-      dom.clearSelectionBtn.addEventListener('click', () => {
-        state.currentSelections.clear();
-        renderVotingDays();
-      });
-
-      dom.submitVoteBtn.addEventListener('click', async () => {
-        const name = dom.voterNameInput.value.trim();
-        if (!name) {
-          showToast('Por favor, escribe tu nombre antes de guardar tu voto.', 'error');
-          dom.voterNameInput.focus();
-          return;
-        }
-        if (state.currentSelections.size === 0) {
-          showToast('Marca al menos una opción de Comida o Cena antes de guardar.', 'error');
-          return;
-        }
-
-        try {
-          dom.submitVoteBtn.disabled = true;
-          await saveParticipantVote(name, Array.from(state.currentSelections));
-          showToast(`¡Gracias, ${name}! Tu voto se ha guardado correctamente.`, 'success');
-          switchTab('results');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } catch (err) {
-          showToast('No se pudo guardar el voto. Inténtalo de nuevo.', 'error');
-        } finally {
-          dom.submitVoteBtn.disabled = false;
-        }
-      });
-
-      dom.copyShareLinkBtn.addEventListener('click', copyCurrentUrlToClipboard);
-
-      dom.toggleManageVotesBtn.addEventListener('click', () => {
-        state.manageMode = !state.manageMode;
-        dom.toggleManageVotesBtn.textContent = state.manageMode ? 'Listo' : 'Gestionar votos';
-        renderResults();
-      });
-
-      dom.rankFilterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.rankingFilter = btn.dataset.filter || 'all';
-          dom.rankFilterBtns.forEach((b) => {
-            const active = b === btn;
-            b.className = 'rank-filter-btn px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ' +
-              (active ? 'bg-white text-stone-900 shadow-2xs' : 'text-stone-600');
-          });
-          renderResults();
-        });
-      });
-
-      dom.cancelModalBtn.addEventListener('click', closeDeleteModal);
-      dom.confirmModalBtn.addEventListener('click', async () => {
-        if (state.pendingDeleteId) {
-          await removeParticipantVote(state.pendingDeleteId);
-          showToast('Voto eliminado.', 'info');
-        }
-        closeDeleteModal();
-      });
-    }
-
-    // Inicialización de la aplicación
-    bindEvents();
-    renderVotingDays();
-    initStorageBackend();
-  </script>
+  renderDays();
+  loadVotes();
+</script>
 </body>
 </html>
